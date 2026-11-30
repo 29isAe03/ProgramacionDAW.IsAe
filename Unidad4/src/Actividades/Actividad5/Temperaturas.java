@@ -8,10 +8,10 @@ public class Temperaturas {
         String[] localidades={"Almeria","Huercal-Overa","Murcia","Lorca"};
         String[] dias={"Lunes","Martes","Miercoles","Jueves","Viernes","Sabado","Domingo"};
         int[][] temperaturas={
-            {0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0}
+            {5,0,0,0,0,0,0},
+            {5,0,0,0,0,0,0},
+            {5,0,0,0,0,0,0},
+            {5,0,0,0,0,0,0}
         };
         int suma=0;
         int contadorLocalidades;
@@ -23,6 +23,8 @@ public class Temperaturas {
             System.out.println("5-Temperatura maxmima y minima     6-Localidad con temperatura mas alta");
             System.out.println("7-Dia con temperatura mas alta       -1-Cerrar");
             accion=teclado.nextInt(); teclado.nextLine();
+            int max=0;
+            int min=0;
 
             switch(accion){
                 case 1: for(int i=0;i<temperaturas.length;i++){
@@ -48,11 +50,11 @@ public class Temperaturas {
                     }
                     System.out.println(suma/7);
                 } break;
-                case 4: for(int i=0;i<temperaturas.length;i++){
-                    System.out.println(dias[i]);
+                case 4: for(int j=0;j<temperaturas[0].length;j++){
+                    System.out.println(dias[j]);
                     suma=0;
-                    for(int j=0;j<temperaturas[i].length;j++){
-                        suma=suma+temperaturas[j][i];
+                    for(int i=0;i<temperaturas.length;i++){
+                        suma=suma+temperaturas[i][j];
                         
                     }
                     System.out.println(suma/4);
