@@ -8,14 +8,13 @@ public class Temperaturas {
         String[] localidades={"Almeria","Huercal-Overa","Murcia","Lorca"};
         String[] dias={"Lunes","Martes","Miercoles","Jueves","Viernes","Sabado","Domingo"};
         int[][] temperaturas={
-            {5,0,0,0,0,0,0},
-            {5,0,0,0,0,0,0},
-            {5,0,0,0,0,0,0},
-            {5,0,0,0,0,0,0}
+            {0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0}
         };
         int suma=0;
-        int contadorLocalidades;
-        int contadorDias;
+
         int accion;
         do{
             System.out.println("1-Ingresar Temperaturas    2-Mostrar temperaturas");
@@ -24,7 +23,9 @@ public class Temperaturas {
             System.out.println("7-Dia con temperatura mas alta       -1-Cerrar");
             accion=teclado.nextInt(); teclado.nextLine();
             int max=0;
-            int min=0;
+            int min=10;
+            int localidad=0;
+            int dia=0;
 
             switch(accion){
                 case 1: for(int i=0;i<temperaturas.length;i++){
@@ -32,6 +33,14 @@ public class Temperaturas {
                     for(int j=0;j<temperaturas[i].length;j++){
                         System.out.print("Dia "+dias[j]+": ");
                         temperaturas[i][j]=teclado.nextInt(); teclado.nextLine();
+                        if(temperaturas[i][j]>max){
+                            max=temperaturas[i][j];
+                            localidad=i;
+                            dia=j;
+                        }
+                        if(temperaturas[i][j]<min){
+                            min=temperaturas[i][j];
+                        }
                     }
                     
                 } break;
@@ -58,7 +67,14 @@ public class Temperaturas {
                         
                     }
                     System.out.println(suma/4);
-                }
+                } break;
+                case 5: System.out.println("Maxima: "+max);
+                System.out.println("Minima: "+min);
+                break;
+                case 6: System.out.println("Localidad con la temperatura mas alta: "+localidades[localidad]);
+                break;
+                case 7: System.out.println("Dia con la temperatura mas alta: "+dias[dia]);
+                break;
             }
         } while(accion!=-1);
     }
