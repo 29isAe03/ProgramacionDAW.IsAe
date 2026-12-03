@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Unidad4 {
    public static void main(String[] args) {
     int[] numeros={4,7,3,9};
@@ -75,22 +77,43 @@ public class Unidad4 {
    // }
  
 
-   int[][] matriz={
-      {2,4,1,2,2},
-      {1,1,3,4,1},
-      {5,3,1,1,1},
-      {3,1,2,4,1},
-      {5,2,3,5,4}
-   };
+   // int[][] matriz={
+   //    {2,4,1,2,2},
+   //    {1,1,3,4,1},
+   //    {5,3,1,1,1},
+   //    {3,1,2,4,1},
+   //    {5,2,3,5,4}
+   // };
 
-   int[][] matriz2=new int[5][5];
+   // int[][] matriz2=new int[5][5];
 
-   for(int i=0;i<matriz.length;i++){
-      for(int j=0;j<matriz[i].length;j++){
-         System.out.print(matriz[i][j]+" ");
-      }
-      System.out.println();
-   }
+   // for(int i=0;i<matriz.length;i++){
+   //    for(int j=0;j<matriz[i].length;j++){
+   //       System.out.print(matriz[i][j]+" ");
+   //    }
+   //    System.out.println();
+   // }
+
+
+   int[] vector={23,44,11,65,22};
+
+   //Practica, copiar un vector ya existente
+
+   // int[] copia=new int[vector.length];
+   // for(int i=0; i<copia.length;i++){
+   //    copia[i]=vector[i];
+   // }
+
+   // for(int i=0; i<copia.length;i++){
+   //    System.out.print(copia[i]+", ");
+   // }
+   // System.out.println();
+
+   int[] array=new int[6];
+   Scanner sc=new Scanner(System.in);
+   System.out.println("Inserte nuevo numero");
+   array.length=array.length+1;
+   
 
 
    
