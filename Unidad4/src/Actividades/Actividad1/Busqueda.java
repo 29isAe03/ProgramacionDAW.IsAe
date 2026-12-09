@@ -8,7 +8,7 @@ public class Busqueda {
         int encontrado=-1;
        for(int i=0;i<vector.length;i++){
         if(vector[i]==numero){
-            encontrado=1;
+            encontrado=i;
         }
         }
         return encontrado;
@@ -28,8 +28,8 @@ public class Busqueda {
     }
     public static void main(String[] args) {
         int[] array={3,4,2,7,2};
-        System.out.println(posicion(array, 7));
-        System.out.println(posicion2(array, 2));
+        System.out.println("El numero 7 esta en la posicion: " +posicion(array, 7));
+        System.out.println("El numero 2 esta por primera vez en la posicion: " +posicion2(array, 2));
         
         
     }

@@ -27,7 +27,7 @@ public class Suma {
         }
         for(int i=0;i<MatrizC.length;i++){
             for(int j=0;j<MatrizC[i].length;j++){
-                System.out.print(MatrizC[i][j]+" ,");
+                System.out.print(MatrizC[i][j]+", ");
             }
             System.out.println();
         }

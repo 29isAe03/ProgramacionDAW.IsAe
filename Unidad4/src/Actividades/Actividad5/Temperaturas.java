@@ -14,6 +14,10 @@ public class Temperaturas {
             {0,0,0,0,0,0,0}
         };
         int suma=0;
+        int max=0;
+        int min=10;
+        int localidad=0;
+        int dia=0;
 
         int accion;
         do{
@@ -22,10 +26,7 @@ public class Temperaturas {
             System.out.println("5-Temperatura maxmima y minima     6-Localidad con temperatura mas alta");
             System.out.println("7-Dia con temperatura mas alta       -1-Cerrar");
             accion=teclado.nextInt(); teclado.nextLine();
-            int max=0;
-            int min=10;
-            int localidad=0;
-            int dia=0;
+            
 
             switch(accion){
                 case 1: for(int i=0;i<temperaturas.length;i++){

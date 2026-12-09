@@ -95,7 +95,7 @@ public class Unidad4 {
    // }
 
 
-   int[] vector={23,44,11,65,22};
+   // int[] vector={23,44,11,65,22};
 
    //Practica, copiar un vector ya existente
 
@@ -109,17 +109,35 @@ public class Unidad4 {
    // }
    // System.out.println();
 
-   int[] array=new int[6];
-   Scanner sc=new Scanner(System.in);
-   System.out.println("Inserte nuevo numero");
-   array.length=array.length+1;
+   // int[] array=new int[6];
+   // Scanner sc=new Scanner(System.in);
+   // System.out.println("Inserte nuevo numero");
+   // array.length=array.length+1;
    
+   char[][] laberinto = {
+     {'0', '0', '#', '0'},
+     {'#', '0', '#', '0'},
+     {'#', '0', '0', '0'},
+     {'#', '#', '0', '0'}
+   };
 
 
+   
    
 
     
  }
+//  public boolean esSeguro(int x, int y, char[][] laberinto, int[][] solucion){
+//    return (x,y )
+//  }
+//  public boolean resolverDesde(int x, int y, char[][] laberinto, int[][] solucion){
+//    if(solucion[x][y]==){
+//       solucion[x]=1;
+//       return true;
+//    }
+//    if()
+//  }
+
 //  public static int[] multiplica2(int[] vector){
 //    int[] salida={0,0,0,0};
 //    for(int i=1;i<vector.length;i++){
