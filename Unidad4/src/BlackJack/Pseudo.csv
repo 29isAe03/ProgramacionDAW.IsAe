@@ -1,0 +1,22 @@
+52 cartas (Vector de cartas)
+2-10 su valor (Clase carta con valor)
+As entre 1-11 dependiendo de la ocasion(Si la suma es<de 11 cuenta 11?)
+J,Q,K valen 10
+
+Se barajan las 52 (Barajear el vector)
+
+Se insertan el nombre de jugador
+El jugador decide si coger una carta o foldear
+La mano de jugador y del crupier existen(Vectores)
+Se sumara cada espacio del vector hasta que suceda lo que tenga que suceder.
+Cuando acaba el jugador el crupier empieza
+
+Cuando el crupier acabe, se pedira añadir una apuesta (Acabare hasta que llegue 21, Tenga mas de 19 o se pase)
+Empezara con 100€
+Se muestran las estadisticas
+
+Si gana=apuestax2
+Si pierde=pierde la apuesta
+Si empate=(Suma de valor de palos?)
+
+Hasta -1 o sin dinero
