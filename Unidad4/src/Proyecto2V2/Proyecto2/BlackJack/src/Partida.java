@@ -170,45 +170,52 @@ public class Partida {
                 accion=sc.nextInt(); sc.nextLine();
                 //HAGO UN SWITCH PARA QUE VAYA CAMBIANDO RESPECTO A LA VARIABLE ACCION(Se puede usar un if else perfectamente)
                 switch (accion) {
+                    //SI EL USUARIO PIDE UNA CARTA, SE LE AÑADIRA UNA CARTA A SU MANO
                     case 1: partida.repartirCarta(jugador1);
-                        jugador1.ImprimirCartaJugador();
-                        suma=suma+jugador1.getCartas()[j].getValor();
-                        j++;
+                        jugador1.ImprimirCartaJugador(); //MOSTRARA LA CARTA NUEVA
+                        suma=suma+jugador1.getCartas()[j].getValor(); //SE LE SUMARA EL VALOR AL TOTAL QUE YA TIENE
+                        j++; //AÑADO AL CONTADOR PARA PODER SEGUIR EL RITMO DE CUANTAS CARTAS LLEVA
                         System.out.println(jugador1.getNombre()+" tiene: "+suma); 
                         System.out.println("========"); break;
-                    case 2: do{
+                    case 2: do{ //SI DECIDE FOLDEAR, EL ORDENADOR EMPEZARA A JUGAR POR SU CUENTA
                            partida.repartirCarta(crupier);
                            sumaCrupier=sumaCrupier+crupier.getCartas()[z].getValor();
                            z++;
-                           }while(sumaCrupier<18);
-                        if(sumaCrupier>21){
+                           }while(sumaCrupier<18); //COMO TIENE QUE PARAR AL ESTAR CERCA, SI ACABA TENIENDO UN NUMERO MAYOR DE 18 PARARA
+                        if(sumaCrupier>21){ //SI SUPERA 21 HA PERDIDO
                             System.out.println("El crupier se ha pasado de 21");
                         } break;
                     }
-                if(suma>21){
+                if(suma>21){ //SI EL JUGADOR SUPERA 21 HA PERDIDO
                     System.out.println(jugador1.getNombre()+" se ha pasado de 21");
                 }
 
-            }while(accion!=-1 && suma<21 && sumaCrupier<18);
+            }while(accion!=-1 && suma<21 && sumaCrupier<18); //EL JUEGO TE SEGUIRA PIDIENDO ACCIONES HASTA QUE ALGUNO DE LOS DOS SE PASE DEL LIMITE ESTABLECIDO
             System.out.println("============");
+            //IMPRIME EL NUMERO DE CADA UNO
             System.out.println(jugador1.getNombre()+": "+suma);
             System.out.println(crupier.getNombre()+": "+sumaCrupier);
             System.out.println("==============");
+            //SI LA PUNTUACION DEL JUGADOR ES MAYOR QUE LA DE LA MAQUINA PERO A SU VEZ ES MENOR O IGUAL A 21, EL JUGADOR HA GANADO.
+            //TAMBIEN GANARA SI EL ORDENADOR SE PASA DE 21 Y EL JUGADOR TIENE MENOS QUE EL CRUPIER
             if((suma>sumaCrupier && suma<=21) || (suma<sumaCrupier && sumaCrupier>21)){
                 System.out.println(jugador1.getNombre()+" ha ganado");
+                //SI GANA, SE LE AÑADE EL DINERO QUE HABIA APOSTADO Y SE LE QUITA AL ORDENADOR
                 jugador1.setDinero(jugador1.getDinero()+apuesta);
                 crupier.setDinero(crupier.getDinero()-apuesta);
             }
+            //LO MISMO PERO PARA LA MAQUINA
             else if((sumaCrupier>suma && sumaCrupier<=21) || (sumaCrupier<suma && suma>21)){
                 System.out.println(crupier.getNombre()+" ha ganado");
+                //lO MISMO PERO CON LA MAQUINA
                 crupier.setDinero(crupier.getDinero()+apuesta);
                 jugador1.setDinero(jugador1.getDinero()-apuesta);
             }
 
-            else {
-                int eleccionJugador;
-                int eleccionCuprier=(int)(Math.random()*2);
-                int ganadorAleatorio=(int)(Math.random()*2);
+            else { //EN CASO DE EMPATE, SE JUGARA A ADIVINAR UN NUMERO ENTRE 1 Y 2
+                int eleccionJugador; //ELECCION DEL JUGADOR
+                int eleccionCuprier=(int)(Math.random()*2); //ELECCION DE LA MAQUINA
+                int ganadorAleatorio=(int)(Math.random()*2); //NUMERO CORRECTO
                 
                 do {
                 
@@ -216,10 +223,10 @@ public class Partida {
                 Scanner cs = new Scanner(System.in);
                 
 
-                System.out.println("Elije un numero entre 1 y 2");
+                System.out.println("Elije un numero entre 1 y 2"); //PIDE EL NUMERO
                 eleccionJugador=cs.nextInt();
 
-                if (eleccionJugador>2 || eleccionJugador<=0) {
+                if (eleccionJugador>2 || eleccionJugador<=0) { //EN EL CASO QUE EL JUGADOR PONGA OTRO NUMERO SE VOLVERA A PEDIR
                     System.out.println("Intente de nuevo");
                     System.out.println("Elije un numero entre 1 y 2");
                     eleccionJugador=cs.nextInt();
@@ -227,37 +234,42 @@ public class Partida {
 
                 else {
 
-                if(eleccionCuprier==ganadorAleatorio) {
+                if(eleccionCuprier==ganadorAleatorio) { //SI EL CRUPIER ACIERTA, GANA EL
                     System.out.println("Gana Cuprier");
                     crupier.setDinero(crupier.getDinero()+apuesta);
                     jugador1.setDinero(jugador1.getDinero()-apuesta);
                 }
 
-                else if(eleccionJugador==ganadorAleatorio) {
+                else if(eleccionJugador==ganadorAleatorio) { //SI EL JUGADOR ACIERTA, GANA EL
                     System.out.println("Gana Jugador");
                     jugador1.setDinero(jugador1.getDinero()+apuesta);
                     crupier.setDinero(crupier.getDinero()-apuesta);
                 }
 
                 }
-            }while(eleccionJugador!=eleccionCuprier);
+            }while(eleccionJugador!=eleccionCuprier); //SE REPETIRA TODO EL BUCLE SOLO SI LOS DOS SACAN EL MISMO NUMERO
 
             }
+            //IMPRIMIRA EL DINERO QUE LE QUEDA A CADA JUGADOR
             System.out.println("===========");
             System.out.println(jugador1.getNombre()+" tiene "+jugador1.getDinero()+" dolares");
             System.out.println(crupier.getNombre()+" tiene "+crupier.getDinero()+" dolares");
             System.out.println("=======");
 
-            if(jugador1.getDinero()>0 && crupier.getDinero()>0) {
-                System.out.println("Quieres terminar?");
+            if(jugador1.getDinero()>0 && crupier.getDinero()>0) { //SI ALGUNO DE LOS DOS TIENE DINERO, SE PEDIRA SI QUIERE SEGUIR JUGANDO
+                System.out.println("Quieres terminar? (-1:Acabar   CualquierNum:Seguir");
                 bucle=sc.nextInt(); sc.nextLine();
-            }
+                if(bucle!=-1){    
+                    jugador1.limpiarMano(); // LUEGO DE TERMINAR EL PROCESO DEL JUEGO, SE REINICIAN LAS MANOS
+                    // PARA EMPEZAR CON UN NUEVO PAR DE CARTAS
+                    crupier.limpiarMano(); // LO MISMO PARA CUPRIER
+                }
+           }
             
-            jugador1.limpiarMano(); // LUEGO DE TERMINAR EL PROCESO DEL JUEGO, SE REINICIAN LAS MANOS
-            // PARA EMPEZAR CON UN NUEVO PAR DE CARTAS
-            crupier.limpiarMano(); // LO MISMO PARA CUPRIER
             
-            System.out.println("Quieres terminar? (Terminar: -1)");
+            
+            
+            
            }while(jugador1.getDinero()>0 && crupier.getDinero()>0 && bucle!=-1);
         }
 

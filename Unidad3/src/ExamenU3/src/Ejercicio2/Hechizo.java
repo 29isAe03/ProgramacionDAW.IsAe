@@ -2,8 +2,8 @@ package Ejercicio2;
 
 public class Hechizo {
     //Atributos
-    private String nombre;
-    private int potencia;
+    private String a;nombre;
+    private int potenci
 
     //Constructores
 

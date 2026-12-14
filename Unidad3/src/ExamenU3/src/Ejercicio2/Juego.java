@@ -62,6 +62,7 @@ public class Juego {
                 case 5: System.out.println(mago1.getNombre()+" ha usado represalia! Haciendo "+mago1.getHechizo().getPotencia()+" DMG");
                 mago2.recibirDanio(mago1.getHechizo().getPotencia());
             }
+            
 
         }
             //Que imprima las vidas que tiene cada mago antes de pasar de turno
