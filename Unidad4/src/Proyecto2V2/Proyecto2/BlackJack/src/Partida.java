@@ -247,7 +247,8 @@ public class Partida {
                 }
 
                 }
-            }while(eleccionJugador!=eleccionCuprier); //SE REPETIRA TODO EL BUCLE SOLO SI LOS DOS SACAN EL MISMO NUMERO
+            }while(eleccionJugador!=eleccionCuprier); //SE REPETIRA
+            //SI LOS DOS SACAN EL MISMO NUMERO
 
             }
             //IMPRIMIRA EL DINERO QUE LE QUEDA A CADA JUGADOR

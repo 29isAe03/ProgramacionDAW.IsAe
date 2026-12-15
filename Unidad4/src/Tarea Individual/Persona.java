@@ -67,6 +67,21 @@ public class Persona {
         System.out.println("Defensa: ");
         System.out.println("Tipo: ");
     }
+    
+    public void atacar(Persona receptor){
+        receptor.setVida(receptor.getVida-(this.ataque-receptor.getDefensa()));
+    }
+
+    public boolean estaVivo(){
+        boolean estado;
+        if(this.vida>0){
+          estado=true;
+        }
+        else{
+            estado=false;
+        }
+        return estado;
+    }
 
     
     
