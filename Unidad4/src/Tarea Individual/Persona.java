@@ -1,4 +1,4 @@
-package Tarea Individual;
+
 
 public class Persona {
     //Atributos
@@ -6,13 +6,13 @@ public class Persona {
     private int vida;
     private int ataque;
     private int defensa;
-    private String[] tipo={"Caballero", "Mago", "Orco"};
+    private String tipo;
 
     //Constructores
 
     public Persona(){}
 
-    public Persona(String nombre, int vida, int ataque, int defensa, String[] tipo){
+    public Persona(String nombre, int vida, int ataque, int defensa, String tipo){
         this.nombre=nombre;
         this.vida=vida;
         this.ataque=ataque;
@@ -52,11 +52,11 @@ public class Persona {
         this.defensa = defensa;
     }
 
-    public String[] getTipo() {
+    public String getTipo() {
         return tipo;
     }
 
-    public void setTipo(String[] tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 
@@ -69,7 +69,7 @@ public class Persona {
     }
     
     public void atacar(Persona receptor){
-        receptor.setVida(receptor.getVida-(this.ataque-receptor.getDefensa()));
+        receptor.setVida(receptor.getVida()-(this.ataque-receptor.getDefensa()));
     }
 
     public boolean estaVivo(){
